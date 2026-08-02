@@ -11,7 +11,7 @@ import { logger } from '../utils/logger';
 export async function processAndSaveReceipt(
   userId: string,
   imageBuffer: Buffer,
-  fileName: string
+  fileName: string,
 ): Promise<ReceiptAnalysis> {
   logger.info(`Orchestrating pipeline analysis for file: ${fileName}`);
 
@@ -40,7 +40,7 @@ export async function processAndSaveReceipt(
  */
 export async function processMockReceipt(
   userId: string,
-  fileName: string
+  fileName: string,
 ): Promise<ReceiptAnalysis> {
   logger.info(`Orchestrating demo pipeline analysis for: ${fileName}`);
   const analysis = generateMockReceiptAnalysis(fileName);

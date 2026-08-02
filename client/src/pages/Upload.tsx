@@ -19,14 +19,14 @@ export const Upload: React.FC<UploadProps> = ({ onAnalysisComplete, theme }) => 
   const [currentStep, setCurrentStep] = useState(1);
   const [pipelineLogs, setPipelineLogs] = useState<string[]>([]);
   const [errorText, setErrorText] = useState<string | null>(null);
-  
+
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleDrag = (e: React.DragEvent) => {
     e.preventDefault();
-    if (e.type === "dragenter" || e.type === "dragover") {
+    if (e.type === 'dragenter' || e.type === 'dragover') {
       setDragActive(true);
-    } else if (e.type === "dragleave") {
+    } else if (e.type === 'dragleave') {
       setDragActive(false);
     }
   };
@@ -48,7 +48,7 @@ export const Upload: React.FC<UploadProps> = ({ onAnalysisComplete, theme }) => 
   const processFile = (selectedFile: File) => {
     setFile(selectedFile);
     setErrorText(null);
-    if (selectedFile.type.startsWith("image/")) {
+    if (selectedFile.type.startsWith('image/')) {
       setPreviewUrl(URL.createObjectURL(selectedFile));
     } else {
       setPreviewUrl(null);
@@ -67,42 +67,42 @@ export const Upload: React.FC<UploadProps> = ({ onAnalysisComplete, theme }) => 
     if (!file) return;
     setIsProcessing(true);
     setCurrentStep(1);
-    setPipelineLogs(["Initializing image pipeline..."]);
+    setPipelineLogs(['Initializing image pipeline...']);
 
     try {
       // Preprocessing delay
       await new Promise((r) => setTimeout(r, 1200));
       setCurrentStep(2);
-      setPipelineLogs(prev => [
+      setPipelineLogs((prev) => [
         ...prev,
-        "✓ Image preprocessed: Grayscale normalized & scaled via Sharp.",
-        "Starting WebAssembly OCR scanning..."
+        '✓ Image preprocessed: Grayscale normalized & scaled via Sharp.',
+        'Starting WebAssembly OCR scanning...',
       ]);
 
       // Upload file to Express server
       const analysis = await uploadReceipt(file);
-      
+
       setCurrentStep(3);
-      setPipelineLogs(prev => [
+      setPipelineLogs((prev) => [
         ...prev,
-        "✓ OCR parsing successfully completed.",
-        "Structuring receipt contents via Gemini LLM API..."
+        '✓ OCR parsing successfully completed.',
+        'Structuring receipt contents via Gemini LLM API...',
       ]);
-      
+
       await new Promise((r) => setTimeout(r, 800));
       setCurrentStep(4);
-      setPipelineLogs(prev => [
+      setPipelineLogs((prev) => [
         ...prev,
-        analysis.isDemo 
-          ? "⚠ Gemini API Key missing. Loaded local dynamic fallback schema."
-          : "✓ LLM parsing structured successfully.",
-        "Committing to PostgreSQL schema repository..."
+        analysis.isDemo
+          ? '⚠ Gemini API Key missing. Loaded local dynamic fallback schema.'
+          : '✓ LLM parsing structured successfully.',
+        'Committing to PostgreSQL schema repository...',
       ]);
-      
+
       await new Promise((r) => setTimeout(r, 600));
       onAnalysisComplete(analysis);
     } catch (err: any) {
-      setErrorText(err.message || "Failed to process receipt pipeline.");
+      setErrorText(err.message || 'Failed to process receipt pipeline.');
       setIsProcessing(false);
     }
   };
@@ -110,21 +110,25 @@ export const Upload: React.FC<UploadProps> = ({ onAnalysisComplete, theme }) => 
   const triggerDemo = async (demoName: string) => {
     setIsProcessing(true);
     setCurrentStep(1);
-    setPipelineLogs(["Loading demo scenario..."]);
-    
+    setPipelineLogs(['Loading demo scenario...']);
+
     try {
       await new Promise((r) => setTimeout(r, 600));
       setCurrentStep(3);
-      setPipelineLogs(prev => [...prev, "✓ Demo receipt signature loaded.", "Structuring details..."]);
-      
+      setPipelineLogs((prev) => [
+        ...prev,
+        '✓ Demo receipt signature loaded.',
+        'Structuring details...',
+      ]);
+
       const analysis = await loadDemoReceipt(demoName);
-      
+
       setCurrentStep(4);
-      setPipelineLogs(prev => [...prev, "✓ Done."]);
+      setPipelineLogs((prev) => [...prev, '✓ Done.']);
       await new Promise((r) => setTimeout(r, 400));
       onAnalysisComplete(analysis);
     } catch (err: any) {
-      setErrorText("Failed to load demo scenario.");
+      setErrorText('Failed to load demo scenario.');
       setIsProcessing(false);
     }
   };
@@ -138,10 +142,16 @@ export const Upload: React.FC<UploadProps> = ({ onAnalysisComplete, theme }) => 
       )}
 
       {isProcessing ? (
-        <div className={`border rounded-2xl p-8 flex flex-col items-center justify-center space-y-8 ${theme === "dark" ? "border-slate-800 bg-slate-900/40" : "border-slate-200 bg-white"}`}>
+        <div
+          className={`border rounded-2xl p-8 flex flex-col items-center justify-center space-y-8 ${theme === 'dark' ? 'border-slate-800 bg-slate-900/40' : 'border-slate-200 bg-white'}`}
+        >
           <div className="relative w-full max-w-sm rounded-xl overflow-hidden border border-slate-800 bg-slate-950 flex justify-center items-center h-64 shadow-2xl">
             {previewUrl ? (
-              <img src={previewUrl} alt="Scanning" className="max-h-full object-contain opacity-50" />
+              <img
+                src={previewUrl}
+                alt="Scanning"
+                className="max-h-full object-contain opacity-50"
+              />
             ) : (
               <FileText className="h-20 w-20 text-slate-700 animate-pulse" />
             )}
@@ -152,17 +162,21 @@ export const Upload: React.FC<UploadProps> = ({ onAnalysisComplete, theme }) => 
             <h3 className="text-xl font-bold text-center bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-emerald-400">
               Processing Image Pipeline
             </h3>
-            
+
             <div className="grid grid-cols-4 gap-2">
               {[
-                { num: 1, label: "Preprocessing" },
-                { num: 2, label: "OCR Scan" },
-                { num: 3, label: "AI Structuring" },
-                { num: 4, label: "Database" }
+                { num: 1, label: 'Preprocessing' },
+                { num: 2, label: 'OCR Scan' },
+                { num: 3, label: 'AI Structuring' },
+                { num: 4, label: 'Database' },
               ].map((step) => (
                 <div key={step.num} className="text-center space-y-1">
-                  <div className={`h-2 rounded-full transition-colors duration-300 ${currentStep >= step.num ? "bg-indigo-500" : "bg-slate-800"}`} />
-                  <span className={`text-[10px] block font-medium ${currentStep >= step.num ? "text-indigo-400" : "text-slate-600"}`}>
+                  <div
+                    className={`h-2 rounded-full transition-colors duration-300 ${currentStep >= step.num ? 'bg-indigo-500' : 'bg-slate-800'}`}
+                  />
+                  <span
+                    className={`text-[10px] block font-medium ${currentStep >= step.num ? 'text-indigo-400' : 'text-slate-600'}`}
+                  >
                     {step.label}
                   </span>
                 </div>
@@ -171,7 +185,16 @@ export const Upload: React.FC<UploadProps> = ({ onAnalysisComplete, theme }) => 
 
             <div className="bg-slate-950 border border-slate-800 rounded-lg p-4 font-mono text-[11px] text-indigo-300 space-y-1 h-36 overflow-y-auto">
               {pipelineLogs.map((log, idx) => (
-                <div key={idx} className={log.startsWith("✓") ? "text-emerald-400" : log.startsWith("❌") ? "text-red-400" : ""}>
+                <div
+                  key={idx}
+                  className={
+                    log.startsWith('✓')
+                      ? 'text-emerald-400'
+                      : log.startsWith('❌')
+                        ? 'text-red-400'
+                        : ''
+                  }
+                >
                   {log}
                 </div>
               ))}
@@ -180,7 +203,9 @@ export const Upload: React.FC<UploadProps> = ({ onAnalysisComplete, theme }) => 
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className={`lg:col-span-2 border cursor-pointer hover:border-indigo-500/50 rounded-2xl p-6 transition-all ${theme === "dark" ? "border-slate-800 bg-slate-900/40" : "border-slate-200 bg-white"}`}>
+          <div
+            className={`lg:col-span-2 border cursor-pointer hover:border-indigo-500/50 rounded-2xl p-6 transition-all ${theme === 'dark' ? 'border-slate-800 bg-slate-900/40' : 'border-slate-200 bg-white'}`}
+          >
             <div
               onDragEnter={handleDrag}
               onDragOver={handleDrag}
@@ -188,9 +213,11 @@ export const Upload: React.FC<UploadProps> = ({ onAnalysisComplete, theme }) => 
               onDrop={handleDrop}
               onClick={() => fileInputRef.current?.click()}
               className={`border-2 border-dashed rounded-xl p-12 text-center transition-all ${
-                dragActive 
-                  ? "border-indigo-500 bg-indigo-500/10 shadow-inner" 
-                  : theme === "dark" ? "border-slate-700 bg-slate-950/20" : "border-slate-300 bg-slate-50"
+                dragActive
+                  ? 'border-indigo-500 bg-indigo-500/10 shadow-inner'
+                  : theme === 'dark'
+                    ? 'border-slate-700 bg-slate-950/20'
+                    : 'border-slate-300 bg-slate-50'
               }`}
             >
               <input
@@ -200,7 +227,7 @@ export const Upload: React.FC<UploadProps> = ({ onAnalysisComplete, theme }) => 
                 accept="image/*,application/pdf"
                 onChange={handleFileChange}
               />
-              
+
               {previewUrl ? (
                 <div className="space-y-4 max-w-sm mx-auto" onClick={(e) => e.stopPropagation()}>
                   <div className="relative rounded-lg overflow-hidden border border-slate-800 bg-slate-950 max-h-48 flex justify-center items-center">
@@ -214,10 +241,12 @@ export const Upload: React.FC<UploadProps> = ({ onAnalysisComplete, theme }) => 
                   </div>
                   <div>
                     <p className="font-semibold text-sm truncate">{file?.name}</p>
-                    <p className="text-xs text-slate-500">{(file!.size / 1024 / 1024).toFixed(2)} MB</p>
+                    <p className="text-xs text-slate-500">
+                      {(file!.size / 1024 / 1024).toFixed(2)} MB
+                    </p>
                   </div>
-                  <button 
-                    className="w-full py-2.5 px-4 bg-gradient-to-r from-indigo-600 to-indigo-400 text-white font-semibold rounded-xl text-sm shadow-lg shadow-indigo-600/15" 
+                  <button
+                    className="w-full py-2.5 px-4 bg-gradient-to-r from-indigo-600 to-indigo-400 text-white font-semibold rounded-xl text-sm shadow-lg shadow-indigo-600/15"
                     onClick={triggerAnalysis}
                   >
                     ⚡ Execute AI Analysis Pipeline
@@ -230,7 +259,9 @@ export const Upload: React.FC<UploadProps> = ({ onAnalysisComplete, theme }) => 
                   </div>
                   <div>
                     <p className="text-lg font-semibold">Drop receipt image here, or browse</p>
-                    <p className="text-xs text-slate-500 mt-1">Supports PNG, JPG, WEBP, or PDF up to 10MB</p>
+                    <p className="text-xs text-slate-500 mt-1">
+                      Supports PNG, JPG, WEBP, or PDF up to 10MB
+                    </p>
                   </div>
                   <button className="py-2 px-4 rounded-xl text-sm font-semibold border border-indigo-500/30 text-indigo-400 hover:bg-indigo-500/10">
                     Choose File
@@ -240,21 +271,37 @@ export const Upload: React.FC<UploadProps> = ({ onAnalysisComplete, theme }) => 
             </div>
           </div>
 
-          <div className={`border rounded-2xl p-6 h-fit ${theme === "dark" ? "border-slate-800 bg-slate-900/40" : "border-slate-200 bg-white"}`}>
+          <div
+            className={`border rounded-2xl p-6 h-fit ${theme === 'dark' ? 'border-slate-800 bg-slate-900/40' : 'border-slate-200 bg-white'}`}
+          >
             <div className="space-y-2 mb-4">
               <h4 className="font-bold text-sm flex items-center gap-2">
                 <TrendingUp className="h-4 w-4 text-emerald-400" />
                 Try Demo Receipts
               </h4>
-              <p className="text-xs text-slate-500">Select a scenario to explore the pipeline immediately.</p>
+              <p className="text-xs text-slate-500">
+                Select a scenario to explore the pipeline immediately.
+              </p>
             </div>
-            
+
             <div className="space-y-2">
               {[
-                { name: "Balanced_Staples_Receipt.png", title: "Staples Grocery", sub: "Dairy, Fruits, Bakery Mix" },
-                { name: "Healthy_Green_Diet_Receipt.png", title: "Healthy Organic", sub: "Spinach, Yogurt, Quinoa" },
-                { name: "Weekend_Party_Spend_Receipt.png", title: "Weekend Party Spend", sub: "Cheese, Beers, Soda Cans" }
-              ].map(demo => (
+                {
+                  name: 'Balanced_Staples_Receipt.png',
+                  title: 'Staples Grocery',
+                  sub: 'Dairy, Fruits, Bakery Mix',
+                },
+                {
+                  name: 'Healthy_Green_Diet_Receipt.png',
+                  title: 'Healthy Organic',
+                  sub: 'Spinach, Yogurt, Quinoa',
+                },
+                {
+                  name: 'Weekend_Party_Spend_Receipt.png',
+                  title: 'Weekend Party Spend',
+                  sub: 'Cheese, Beers, Soda Cans',
+                },
+              ].map((demo) => (
                 <button
                   key={demo.name}
                   className="w-full text-left p-3 rounded-xl border border-slate-800 hover:border-emerald-500 flex justify-between items-center group transition-colors"

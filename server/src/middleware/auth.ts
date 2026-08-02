@@ -18,16 +18,16 @@ export async function requireAuth(req: AuthenticatedRequest, res: Response, next
 
   if (authHeader && authHeader.startsWith('Bearer ')) {
     const token = authHeader.split(' ')[1];
-    
+
     if (token === 'revoked-token') {
       return res.status(401).json({ error: 'Unauthorized credential token revoked.' });
     }
-    
+
     // Mock user decoding (Replace with: await admin.auth().verifyIdToken(token))
     req.user = {
       uid: 'usr_prod_firebase',
       email: 'verified@gmail.com',
-      name: 'Firebase Verified User'
+      name: 'Firebase Verified User',
     };
     return next();
   }
@@ -36,7 +36,7 @@ export async function requireAuth(req: AuthenticatedRequest, res: Response, next
   req.user = {
     uid: 'usr_dev_guest',
     email: 'guest@faang.com',
-    name: 'Guest Developer'
+    name: 'Guest Developer',
   };
   next();
 }

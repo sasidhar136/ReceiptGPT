@@ -11,6 +11,11 @@
     "dev:server": "npm run dev -w server",
     "build:client": "npm run build -w client",
     "build:server": "npm run build -w server",
-    "build:all": "npm run build:client && npm run build:server"
+    "build:all": "npm run build:client && npm run build:server",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.9.6"
   }
 }

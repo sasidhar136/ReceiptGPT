@@ -1,6 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { ShoppingBag, Sun, Moon, Upload as UploadIcon, BarChart2, Calendar, LogOut } from 'lucide-react';
+import {
+  ShoppingBag,
+  Sun,
+  Moon,
+  Upload as UploadIcon,
+  BarChart2,
+  Calendar,
+  LogOut,
+} from 'lucide-react';
 import Upload from './Upload';
 import Dashboard from './Dashboard';
 import History from './History';
@@ -29,7 +37,7 @@ export const Home: React.FC = () => {
         setActiveAnalysis(list[0]);
       }
     } catch (err) {
-      console.error("Failed to load history:", err);
+      console.error('Failed to load history:', err);
     }
   };
 
@@ -45,11 +53,15 @@ export const Home: React.FC = () => {
   };
 
   return (
-    <div className={`min-h-screen transition-colors duration-300 ${theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
+    <div
+      className={`min-h-screen transition-colors duration-300 ${theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}
+    >
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none -z-10" />
-      
+
       {/* HEADER */}
-      <header className={`border-b sticky top-0 z-40 backdrop-blur-md ${theme === 'dark' ? 'border-slate-800/80 bg-slate-950/80' : 'border-slate-200/80 bg-white/80'}`}>
+      <header
+        className={`border-b sticky top-0 z-40 backdrop-blur-md ${theme === 'dark' ? 'border-slate-800/80 bg-slate-950/80' : 'border-slate-200/80 bg-white/80'}`}
+      >
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-gradient-to-tr from-indigo-600 to-indigo-400 rounded-lg text-white shadow-md shadow-indigo-600/20">
@@ -59,7 +71,9 @@ export const Home: React.FC = () => {
               <h1 className="font-bold text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-400">
                 ReceiptGPT
               </h1>
-              <p className="text-[10px] text-slate-500 font-medium tracking-widest uppercase">FAANG-Level Analytics</p>
+              <p className="text-[10px] text-slate-500 font-medium tracking-widest uppercase">
+                FAANG-Level Analytics
+              </p>
             </div>
           </div>
 
@@ -95,7 +109,9 @@ export const Home: React.FC = () => {
               <button
                 onClick={() => setActiveTab('upload')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
-                  activeTab === 'upload' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'
+                  activeTab === 'upload'
+                    ? 'bg-indigo-600 text-white shadow-md'
+                    : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 <UploadIcon className="h-3.5 w-3.5" />
@@ -107,7 +123,9 @@ export const Home: React.FC = () => {
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
                   !activeAnalysis ? 'opacity-40 cursor-not-allowed' : ''
                 } ${
-                  activeTab === 'dashboard' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'
+                  activeTab === 'dashboard'
+                    ? 'bg-indigo-600 text-white shadow-md'
+                    : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 <BarChart2 className="h-3.5 w-3.5" />
@@ -116,7 +134,9 @@ export const Home: React.FC = () => {
               <button
                 onClick={() => setActiveTab('history')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
-                  activeTab === 'history' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'
+                  activeTab === 'history'
+                    ? 'bg-indigo-600 text-white shadow-md'
+                    : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 <Calendar className="h-3.5 w-3.5" />
@@ -126,7 +146,9 @@ export const Home: React.FC = () => {
 
             {activeTab === 'dashboard' && activeAnalysis && (
               <div className="text-xs text-slate-500">
-                Viewing analysis for: <strong className="text-indigo-400">{activeAnalysis.store}</strong> ({activeAnalysis.date})
+                Viewing analysis for:{' '}
+                <strong className="text-indigo-400">{activeAnalysis.store}</strong> (
+                {activeAnalysis.date})
               </div>
             )}
           </div>

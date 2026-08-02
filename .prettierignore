@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+coverage/
+.next/
+out/
+.env*
+*.db
+*.log
+package-lock.json
+client/dist/
+server/dist/
+client/node_modules/
+server/node_modules/

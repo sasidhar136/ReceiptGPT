@@ -1,7 +1,12 @@
 import { Router } from 'express';
 import { requireAuth } from '../middleware/auth';
 import { upload } from '../middleware/upload';
-import { uploadAndAnalyze, triggerDemo, listReceipts, deleteReceipt } from '../controllers/receipt.controller';
+import {
+  uploadAndAnalyze,
+  triggerDemo,
+  listReceipts,
+  deleteReceipt,
+} from '../controllers/receipt.controller';
 
 const router = Router();
 

@@ -7,7 +7,9 @@ import { logger } from '../utils/logger';
 export async function performOCR(imageBuffer: Buffer): Promise<string> {
   try {
     logger.info('Running Tesseract OCR on image buffer...');
-    const { data: { text } } = await recognize(imageBuffer, 'eng');
+    const {
+      data: { text },
+    } = await recognize(imageBuffer, 'eng');
     logger.info(`Tesseract OCR finished. Characters extracted: ${text.length}`);
     return text;
   } catch (error) {

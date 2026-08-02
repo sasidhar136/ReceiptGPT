@@ -10,6 +10,6 @@ export async function getProfile(req: AuthenticatedRequest, res: Response) {
   }
   res.json({
     success: true,
-    user: req.user
+    user: req.user,
   });
 }

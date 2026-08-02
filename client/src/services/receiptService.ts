@@ -10,7 +10,7 @@ export async function uploadReceipt(file: File): Promise<ReceiptAnalysis> {
 
   const data = await apiFetch('/receipts/analyze', {
     method: 'POST',
-    body: formData
+    body: formData,
   });
   return data.analysis;
 }
@@ -19,7 +19,7 @@ export async function loadDemoReceipt(fileName: string): Promise<ReceiptAnalysis
   const data = await apiFetch('/receipts/demo', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ fileName })
+    body: JSON.stringify({ fileName }),
   });
   return data.analysis;
 }
@@ -31,6 +31,6 @@ export async function fetchReceiptsHistory(): Promise<ReceiptAnalysis[]> {
 
 export async function deleteReceiptRecord(id: string): Promise<void> {
   await apiFetch(`/receipts?id=${id}`, {
-    method: 'DELETE'
+    method: 'DELETE',
   });
 }

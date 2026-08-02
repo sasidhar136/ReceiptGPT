@@ -6,7 +6,7 @@ const storage = multer.memoryStorage();
 export const upload = multer({
   storage,
   limits: {
-    fileSize: 10 * 1024 * 1024 // 10 MB maximum
+    fileSize: 10 * 1024 * 1024, // 10 MB maximum
   },
   fileFilter: (req, file, cb) => {
     if (file.mimetype.startsWith('image/') || file.mimetype === 'application/pdf') {
@@ -14,5 +14,5 @@ export const upload = multer({
     } else {
       cb(new Error('Invalid file type. Only images and PDFs are allowed.'));
     }
-  }
+  },
 });

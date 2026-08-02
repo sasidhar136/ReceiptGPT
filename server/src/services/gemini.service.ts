@@ -18,10 +18,10 @@ export async function analyzeReceiptText(rawText: string): Promise<any> {
 
   const openai = new OpenAI({
     apiKey: apiKey,
-    baseURL: isGemini ? "https://generativelanguage.googleapis.com/v1beta/openai/" : undefined,
+    baseURL: isGemini ? 'https://generativelanguage.googleapis.com/v1beta/openai/' : undefined,
   });
 
-  const model = isGemini ? "gemini-2.5-flash" : "gpt-4o-mini";
+  const model = isGemini ? 'gemini-2.5-flash' : 'gpt-4o-mini';
 
   const systemPrompt = `You are an elite, FAANG-level AI receipt parser. Parse the raw OCR text of a grocery receipt.
 Extract:
@@ -47,9 +47,9 @@ You MUST return your output strictly in JSON format. Do not wrap the JSON in mar
     model: model,
     messages: [
       { role: 'system', content: systemPrompt },
-      { role: 'user', content: userPrompt }
+      { role: 'user', content: userPrompt },
     ],
-    response_format: { type: "json_object" }
+    response_format: { type: 'json_object' },
   });
 
   const content = response.choices[0].message.content;
@@ -67,40 +67,146 @@ You MUST return your output strictly in JSON format. Do not wrap the JSON in mar
  */
 export function generateMockReceiptAnalysis(fileName: string = 'Receipt'): any {
   logger.warn(`API keys missing. Generating mock structured response for: ${fileName}`);
-  
-  const isHealthyFile = fileName.toLowerCase().includes('health') || fileName.toLowerCase().includes('diet') || fileName.toLowerCase().includes('green');
-  const isHighSpend = fileName.toLowerCase().includes('party') || fileName.toLowerCase().includes('spend') || fileName.toLowerCase().includes('weekend');
 
-  const items = isHealthyFile ? [
-    { name: "Organic Spinach (250g)", price: 85, category: "Vegetables", nutrition: { calories: 50, sugar: 0.5, fiber: 4, protein: 3, fat: 0.3, sodium: 60 }, potentialSavings: 10 },
-    { name: "Greek Yogurt (500g)", price: 180, category: "Dairy", nutrition: { calories: 150, sugar: 6, fiber: 0, protein: 18, fat: 2, sodium: 80 }, potentialSavings: 20 },
-    { name: "Avocados (2 Pack)", price: 150, category: "Fruits", nutrition: { calories: 320, sugar: 1, fiber: 10, protein: 4, fat: 29, sodium: 14 }, potentialSavings: 15 },
-    { name: "Quinoa (1kg)", price: 290, category: "Pantry", nutrition: { calories: 360, sugar: 1.5, fiber: 7, protein: 12, fat: 6, sodium: 10 }, potentialSavings: 30 },
-    { name: "Almond Milk Unsweetened", price: 120, category: "Beverages", nutrition: { calories: 30, sugar: 0, fiber: 1, protein: 1, fat: 2.5, sodium: 160 }, potentialSavings: 15 }
-  ] : isHighSpend ? [
-    { name: "Imported Cheese Platter", price: 450, category: "Dairy", nutrition: { calories: 800, sugar: 2, fiber: 0, protein: 44, fat: 64, sodium: 1200 }, potentialSavings: 50 },
-    { name: "Potato Chips Party Pack", price: 120, category: "Snacks", nutrition: { calories: 600, sugar: 4, fiber: 5, protein: 7, fat: 40, sodium: 800 }, potentialSavings: 15 },
-    { name: "Craft Beer 6-Pack", price: 550, category: "Beverages", nutrition: { calories: 900, sugar: 20, fiber: 0, protein: 6, fat: 0, sodium: 30 }, potentialSavings: 60 },
-    { name: "Premium Chocolates", price: 320, category: "Snacks", nutrition: { calories: 540, sugar: 48, fiber: 3, protein: 5, fat: 32, sodium: 70 }, potentialSavings: 40 },
-    { name: "Soda Cans 12-Pack", price: 200, category: "Beverages", nutrition: { calories: 1680, sugar: 420, fiber: 0, protein: 0, fat: 0, sodium: 180 }, potentialSavings: 25 }
-  ] : [
-    { name: "Milk (1L)", price: 65, category: "Dairy", nutrition: { calories: 150, sugar: 12, fiber: 0, protein: 8, fat: 8, sodium: 120 }, potentialSavings: 8 },
-    { name: "Whole Wheat Bread", price: 45, category: "Bakery", nutrition: { calories: 240, sugar: 4, fiber: 4, protein: 9, fat: 2, sodium: 380 }, potentialSavings: 5 },
-    { name: "Salted Butter (200g)", price: 110, category: "Dairy", nutrition: { calories: 320, sugar: 0, fiber: 0, protein: 0.5, fat: 36, sodium: 220 }, potentialSavings: 15 },
-    { name: "Bananas (1kg)", price: 80, category: "Fruits", nutrition: { calories: 200, sugar: 24, fiber: 6, protein: 2, fat: 0.5, sodium: 2 }, potentialSavings: 10 },
-    { name: "Classic Potato Chips", price: 35, category: "Snacks", nutrition: { calories: 150, sugar: 0.5, fiber: 1.2, protein: 2, fat: 10, sodium: 200 }, potentialSavings: 5 },
-    { name: "Premium Orange Juice (1L)", price: 145, category: "Beverages", nutrition: { calories: 440, sugar: 104, fiber: 2, protein: 3, fat: 0, sodium: 10 }, potentialSavings: 25 }
-  ];
+  const isHealthyFile =
+    fileName.toLowerCase().includes('health') ||
+    fileName.toLowerCase().includes('diet') ||
+    fileName.toLowerCase().includes('green');
+  const isHighSpend =
+    fileName.toLowerCase().includes('party') ||
+    fileName.toLowerCase().includes('spend') ||
+    fileName.toLowerCase().includes('weekend');
+
+  const items = isHealthyFile
+    ? [
+        {
+          name: 'Organic Spinach (250g)',
+          price: 85,
+          category: 'Vegetables',
+          nutrition: { calories: 50, sugar: 0.5, fiber: 4, protein: 3, fat: 0.3, sodium: 60 },
+          potentialSavings: 10,
+        },
+        {
+          name: 'Greek Yogurt (500g)',
+          price: 180,
+          category: 'Dairy',
+          nutrition: { calories: 150, sugar: 6, fiber: 0, protein: 18, fat: 2, sodium: 80 },
+          potentialSavings: 20,
+        },
+        {
+          name: 'Avocados (2 Pack)',
+          price: 150,
+          category: 'Fruits',
+          nutrition: { calories: 320, sugar: 1, fiber: 10, protein: 4, fat: 29, sodium: 14 },
+          potentialSavings: 15,
+        },
+        {
+          name: 'Quinoa (1kg)',
+          price: 290,
+          category: 'Pantry',
+          nutrition: { calories: 360, sugar: 1.5, fiber: 7, protein: 12, fat: 6, sodium: 10 },
+          potentialSavings: 30,
+        },
+        {
+          name: 'Almond Milk Unsweetened',
+          price: 120,
+          category: 'Beverages',
+          nutrition: { calories: 30, sugar: 0, fiber: 1, protein: 1, fat: 2.5, sodium: 160 },
+          potentialSavings: 15,
+        },
+      ]
+    : isHighSpend
+      ? [
+          {
+            name: 'Imported Cheese Platter',
+            price: 450,
+            category: 'Dairy',
+            nutrition: { calories: 800, sugar: 2, fiber: 0, protein: 44, fat: 64, sodium: 1200 },
+            potentialSavings: 50,
+          },
+          {
+            name: 'Potato Chips Party Pack',
+            price: 120,
+            category: 'Snacks',
+            nutrition: { calories: 600, sugar: 4, fiber: 5, protein: 7, fat: 40, sodium: 800 },
+            potentialSavings: 15,
+          },
+          {
+            name: 'Craft Beer 6-Pack',
+            price: 550,
+            category: 'Beverages',
+            nutrition: { calories: 900, sugar: 20, fiber: 0, protein: 6, fat: 0, sodium: 30 },
+            potentialSavings: 60,
+          },
+          {
+            name: 'Premium Chocolates',
+            price: 320,
+            category: 'Snacks',
+            nutrition: { calories: 540, sugar: 48, fiber: 3, protein: 5, fat: 32, sodium: 70 },
+            potentialSavings: 40,
+          },
+          {
+            name: 'Soda Cans 12-Pack',
+            price: 200,
+            category: 'Beverages',
+            nutrition: { calories: 1680, sugar: 420, fiber: 0, protein: 0, fat: 0, sodium: 180 },
+            potentialSavings: 25,
+          },
+        ]
+      : [
+          {
+            name: 'Milk (1L)',
+            price: 65,
+            category: 'Dairy',
+            nutrition: { calories: 150, sugar: 12, fiber: 0, protein: 8, fat: 8, sodium: 120 },
+            potentialSavings: 8,
+          },
+          {
+            name: 'Whole Wheat Bread',
+            price: 45,
+            category: 'Bakery',
+            nutrition: { calories: 240, sugar: 4, fiber: 4, protein: 9, fat: 2, sodium: 380 },
+            potentialSavings: 5,
+          },
+          {
+            name: 'Salted Butter (200g)',
+            price: 110,
+            category: 'Dairy',
+            nutrition: { calories: 320, sugar: 0, fiber: 0, protein: 0.5, fat: 36, sodium: 220 },
+            potentialSavings: 15,
+          },
+          {
+            name: 'Bananas (1kg)',
+            price: 80,
+            category: 'Fruits',
+            nutrition: { calories: 200, sugar: 24, fiber: 6, protein: 2, fat: 0.5, sodium: 2 },
+            potentialSavings: 10,
+          },
+          {
+            name: 'Classic Potato Chips',
+            price: 35,
+            category: 'Snacks',
+            nutrition: { calories: 150, sugar: 0.5, fiber: 1.2, protein: 2, fat: 10, sodium: 200 },
+            potentialSavings: 5,
+          },
+          {
+            name: 'Premium Orange Juice (1L)',
+            price: 145,
+            category: 'Beverages',
+            nutrition: { calories: 440, sugar: 104, fiber: 2, protein: 3, fat: 0, sodium: 10 },
+            potentialSavings: 25,
+          },
+        ];
 
   const total = items.reduce((sum, i) => sum + i.price, 0);
 
-  const categories = [...new Set(items.map(i => i.category))];
-  const spendingBreakdown = categories.map(cat => {
-    const amount = items.filter(i => i.category === cat).reduce((sum, i) => sum + i.price, 0);
+  const categories = [...new Set(items.map((i) => i.category))];
+  const spendingBreakdown = categories.map((cat) => {
+    const amount = items.filter((i) => i.category === cat).reduce((sum, i) => sum + i.price, 0);
     return {
       category: cat,
       amount,
-      percentage: Math.round((amount / total) * 100)
+      percentage: Math.round((amount / total) * 100),
     };
   });
 
@@ -113,52 +219,104 @@ export function generateMockReceiptAnalysis(fileName: string = 'Receipt'): any {
   };
 
   const nutritionData = [
-    { name: "Sugar", amount: Math.round(totals.sugar * 10) / 10, unit: "g", recommendation: 25, status: totals.sugar > 35 ? 'high' as const : totals.sugar < 15 ? 'low' as const : 'normal' as const },
-    { name: "Fiber", amount: Math.round(totals.fiber * 10) / 10, unit: "g", recommendation: 25, status: totals.fiber < 15 ? 'low' as const : totals.fiber > 35 ? 'high' as const : 'normal' as const },
-    { name: "Protein", amount: Math.round(totals.protein * 10) / 10, unit: "g", recommendation: 50, status: totals.protein < 30 ? 'low' as const : 'normal' as const },
-    { name: "Fat", amount: Math.round(totals.fat * 10) / 10, unit: "g", recommendation: 44, status: totals.fat > 55 ? 'high' as const : 'normal' as const },
-    { name: "Sodium", amount: Math.round(totals.sodium), unit: "mg", recommendation: 500, status: totals.sodium > 600 ? 'high' as const : 'normal' as const },
+    {
+      name: 'Sugar',
+      amount: Math.round(totals.sugar * 10) / 10,
+      unit: 'g',
+      recommendation: 25,
+      status:
+        totals.sugar > 35
+          ? ('high' as const)
+          : totals.sugar < 15
+            ? ('low' as const)
+            : ('normal' as const),
+    },
+    {
+      name: 'Fiber',
+      amount: Math.round(totals.fiber * 10) / 10,
+      unit: 'g',
+      recommendation: 25,
+      status:
+        totals.fiber < 15
+          ? ('low' as const)
+          : totals.fiber > 35
+            ? ('high' as const)
+            : ('normal' as const),
+    },
+    {
+      name: 'Protein',
+      amount: Math.round(totals.protein * 10) / 10,
+      unit: 'g',
+      recommendation: 50,
+      status: totals.protein < 30 ? ('low' as const) : ('normal' as const),
+    },
+    {
+      name: 'Fat',
+      amount: Math.round(totals.fat * 10) / 10,
+      unit: 'g',
+      recommendation: 44,
+      status: totals.fat > 55 ? ('high' as const) : ('normal' as const),
+    },
+    {
+      name: 'Sodium',
+      amount: Math.round(totals.sodium),
+      unit: 'mg',
+      recommendation: 500,
+      status: totals.sodium > 600 ? ('high' as const) : ('normal' as const),
+    },
   ];
 
-  const smartSuggestions = isHealthyFile ? [
-    "Switch almond milk brand to save ₹15",
-    "Buy organic spinach in pre-washed value packs to save ₹10",
-    "Keep up the great work! Your shopping basket is highly nutritious."
-  ] : isHighSpend ? [
-    "Buy soda cans in bulk instead of 12-packs to save ₹25",
-    "Replace imported cheese with a premium local variety to save ₹50",
-    "Reduce purchase of potato chips party packs to cut calories and fat",
-    "Look out for supermarket bundle discounts on craft beers"
-  ] : [
-    "Switch to a local dairy brand to save ₹8 on milk",
-    "Buy whole wheat bread in multi-packs if you freeze it to save ₹5",
-    "Buy butter in bulk (500g) instead of 200g to save ₹15 per month",
-    "Look for weekend fruit bundle offers to save up to ₹10 on bananas",
-    "Swap premium orange juice for raw oranges to cut down on sugar by 80%!"
-  ];
+  const smartSuggestions = isHealthyFile
+    ? [
+        'Switch almond milk brand to save ₹15',
+        'Buy organic spinach in pre-washed value packs to save ₹10',
+        'Keep up the great work! Your shopping basket is highly nutritious.',
+      ]
+    : isHighSpend
+      ? [
+          'Buy soda cans in bulk instead of 12-packs to save ₹25',
+          'Replace imported cheese with a premium local variety to save ₹50',
+          'Reduce purchase of potato chips party packs to cut calories and fat',
+          'Look out for supermarket bundle discounts on craft beers',
+        ]
+      : [
+          'Switch to a local dairy brand to save ₹8 on milk',
+          'Buy whole wheat bread in multi-packs if you freeze it to save ₹5',
+          'Buy butter in bulk (500g) instead of 200g to save ₹15 per month',
+          'Look for weekend fruit bundle offers to save up to ₹10 on bananas',
+          'Swap premium orange juice for raw oranges to cut down on sugar by 80%!',
+        ];
 
-  const nutritionInsights = isHealthyFile ? [
-    "Amazing! High fiber and protein intake detected on this receipt.",
-    "Very low sugar intake. Perfect for sugar-conscious diets.",
-    "Fat content is optimal, primarily consisting of healthy avocado fats."
-  ] : isHighSpend ? [
-    "High sodium levels detected! Excessively salty items (cheese, chips) dominate.",
-    "Critical sugar warning: Soda cans contain extremely high refined sugars.",
-    "High fat intake: High concentration of fats from processed snacks and cheese."
-  ] : [
-    "Your sugar intake is higher than recommended, primarily driven by packaged orange juice.",
-    "Fiber intake is below optimal level. Consider adding whole grains and raw leafy vegetables.",
-    "Fat and sodium intakes are within healthy, moderate daily limits."
-  ];
+  const nutritionInsights = isHealthyFile
+    ? [
+        'Amazing! High fiber and protein intake detected on this receipt.',
+        'Very low sugar intake. Perfect for sugar-conscious diets.',
+        'Fat content is optimal, primarily consisting of healthy avocado fats.',
+      ]
+    : isHighSpend
+      ? [
+          'High sodium levels detected! Excessively salty items (cheese, chips) dominate.',
+          'Critical sugar warning: Soda cans contain extremely high refined sugars.',
+          'High fat intake: High concentration of fats from processed snacks and cheese.',
+        ]
+      : [
+          'Your sugar intake is higher than recommended, primarily driven by packaged orange juice.',
+          'Fiber intake is below optimal level. Consider adding whole grains and raw leafy vegetables.',
+          'Fat and sodium intakes are within healthy, moderate daily limits.',
+        ];
 
-  const shoppingHabitAnalysis = isHealthyFile 
-    ? "Your shopping list reflects a strong focus on wellness and organic foods. You prioritize fresh vegetables, healthy fats, and high-protein options, showing an excellent nutritional awareness." 
-    : isHighSpend 
-    ? "This receipt shows high impulse/entertainment spending. Processed snacks, premium cheese platters, and alcoholic beverages account for over 60% of the total cost. Consider setting a strict budget for party items." 
-    : "Based on this receipt, your shopping habits center around household staples (dairy, bakery). There is moderate impulse spending on processed snacks. Planning grocery shopping mid-week could lower staple prices by 10%.";
+  const shoppingHabitAnalysis = isHealthyFile
+    ? 'Your shopping list reflects a strong focus on wellness and organic foods. You prioritize fresh vegetables, healthy fats, and high-protein options, showing an excellent nutritional awareness.'
+    : isHighSpend
+      ? 'This receipt shows high impulse/entertainment spending. Processed snacks, premium cheese platters, and alcoholic beverages account for over 60% of the total cost. Consider setting a strict budget for party items.'
+      : 'Based on this receipt, your shopping habits center around household staples (dairy, bakery). There is moderate impulse spending on processed snacks. Planning grocery shopping mid-week could lower staple prices by 10%.';
 
   return {
-    store: isHealthyFile ? "GreenOrganic Bazaar" : isHighSpend ? "Gourmet Plaza Stores" : "FreshMart Grocery",
+    store: isHealthyFile
+      ? 'GreenOrganic Bazaar'
+      : isHighSpend
+        ? 'Gourmet Plaza Stores'
+        : 'FreshMart Grocery',
     date: new Date().toISOString().split('T')[0],
     total,
     items,
@@ -167,6 +325,6 @@ export function generateMockReceiptAnalysis(fileName: string = 'Receipt'): any {
     smartSuggestions,
     nutritionInsights,
     shoppingHabitAnalysis,
-    isDemo: true
+    isDemo: true,
   };
 }

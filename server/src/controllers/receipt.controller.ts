@@ -20,7 +20,7 @@ export async function uploadAndAnalyze(req: AuthenticatedRequest, res: Response)
     res.json({
       success: true,
       analysis: result,
-      isDemo: !!result.isDemo
+      isDemo: !!result.isDemo,
     });
   } catch (error: any) {
     logger.error('Upload and Analyze error:', error.message);
@@ -37,14 +37,16 @@ export async function triggerDemo(req: AuthenticatedRequest, res: Response) {
     const { fileName } = req.body;
 
     if (!fileName) {
-      return res.status(400).json({ success: false, error: 'Missing demo filename configuration.' });
+      return res
+        .status(400)
+        .json({ success: false, error: 'Missing demo filename configuration.' });
     }
 
     const result = await processMockReceipt(userId, fileName);
     res.json({
       success: true,
       analysis: result,
-      isDemo: true
+      isDemo: true,
     });
   } catch (error: any) {
     logger.error('Trigger Demo error:', error.message);
@@ -61,7 +63,7 @@ export async function listReceipts(req: AuthenticatedRequest, res: Response) {
     const receipts = await receiptRepository.getByUserId(userId);
     res.json({
       success: true,
-      receipts
+      receipts,
     });
   } catch (error: any) {
     logger.error('List Receipts error:', error.message);
@@ -87,7 +89,7 @@ export async function deleteReceipt(req: AuthenticatedRequest, res: Response) {
 
     res.json({
       success: true,
-      message: 'Receipt deleted successfully.'
+      message: 'Receipt deleted successfully.',
     });
   } catch (error: any) {
     logger.error('Delete Receipt error:', error.message);
