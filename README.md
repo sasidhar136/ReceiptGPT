@@ -4,6 +4,8 @@
 [![Node Version](https://img.shields.io/badge/node-%3E%3D18.0.0-blue.svg)](https://nodejs.org)
 [![PostgreSQL](https://img.shields.io/badge/database-postgresql-blue.svg)](https://www.postgresql.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Repository Demo](https://img.shields.io/badge/demo-github_repo-blueviolet.svg)](https://github.com/sasidhar136/ReceiptGPT)
+
 
 An enterprise-ready, monorepo application designed to process receipts, perform optical character recognition (OCR), extract structured purchase information via Gemini/OpenAI models, store entries in PostgreSQL, and present interactive analytics and financial visualization dashboards.
 

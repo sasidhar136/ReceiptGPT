@@ -2,6 +2,11 @@
   "name": "receiptgpt-monorepo",
   "version": "1.0.0",
   "private": true,
+  "homepage": "https://github.com/sasidhar136/ReceiptGPT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sasidhar136/ReceiptGPT.git"
+  },
   "workspaces": [
     "client",
     "server"
