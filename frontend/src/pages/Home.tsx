@@ -72,7 +72,7 @@ export const Home: React.FC = () => {
                 ReceiptGPT
               </h1>
               <p className="text-[10px] text-slate-500 font-medium tracking-widest uppercase">
-                FAANG-Level Analytics
+                Enterprise AI Analytics
               </p>
             </div>
           </div>

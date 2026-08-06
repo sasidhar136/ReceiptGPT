@@ -1,6 +1,6 @@
 -- Seed dev user
 INSERT INTO users (uid, email, name)
-VALUES ('usr_dev_guest', 'guest@faang.com', 'Guest Developer')
+VALUES ('usr_dev_guest', 'guest@receiptgpt.io', 'Guest Developer')
 ON CONFLICT (uid) DO NOTHING;
 
 -- Seed default receipt

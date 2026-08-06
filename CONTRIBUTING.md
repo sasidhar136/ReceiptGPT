@@ -1,6 +1,6 @@
 # Contributing to ReceiptGPT
 
-Welcome! We are excited that you want to contribute. To keep this repository clean, maintainable, and aligned with FAANG engineering standards, we enforce the following guidelines.
+Welcome! We are excited that you want to contribute. To keep this repository clean, maintainable, and aligned with enterprise engineering standards, we enforce the following guidelines.
 
 ---
 
@@ -44,7 +44,7 @@ We enforce the **Conventional Commits** specification. Commit messages should be
 - `feat(auth): add firebase id token verification middleware`
 - `fix(ocr): catch image processing exceptions in sharp`
 - `docs(readme): update postgres setup instructions`
-- `style(client): format tailwind classes on upload page`
+- `style(frontend): format tailwind classes on upload page`
 
 ---
 
