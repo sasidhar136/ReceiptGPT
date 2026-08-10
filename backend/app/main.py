@@ -1,16 +1,16 @@
 import logging
 import uuid
-from fastapi import FastAPI, Depends, UploadFile, File, Form, Query, HTTPException, Request
+from fastapi import FastAPI, Depends, UploadFile, File, Query, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
 from typing import Optional
 
 from app.config import settings
 from app.database import db_manager
 from app.models import DemoRequest, UserProfile, ReceiptAnalysis
 from app.pipeline.preprocessor import preprocess_image
+from app.pipeline.normalizer import normalize_text
 from app.pipeline.ocr import perform_ocr, TesseractNotInstalledException
-from app.pipeline.nlp import extract_structured_data, generate_mock_receipt_analysis
+from app.pipeline.nlp import extract_structured_data, generate_demo_receipt
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -91,12 +91,10 @@ async def analyze_receipt(
         # If OCR failed (TesseractNotInstalled), we send the preprocessed image bytes directly to LLM for multimodal analysis.
         logger.info("Extracting structured fields with NLP...")
         if not ocr_failed and raw_text:
-            # Import normalizer and normalize
-            from app.pipeline.normalizer import normalize_text
             normalized_text = normalize_text(raw_text)
             analysis = extract_structured_data(raw_text=normalized_text, file_name=receipt.filename)
         else:
-            # Pass image bytes directly to LLM (multimodal fallback)
+            # OCR unavailable — send image directly to LLM (multimodal fallback)
             analysis = extract_structured_data(image_bytes=preprocessed_bytes, file_name=receipt.filename)
             
         # 4. Save to Repository (PostgreSQL with in-memory fallback)
@@ -120,8 +118,8 @@ def trigger_demo(
     try:
         logger.info(f"Triggering demo mock receipt: {body.fileName} for user {user.uid}")
         
-        # Generate mock analysis
-        analysis = generate_mock_receipt_analysis(body.fileName)
+        # Generate demo receipt
+        analysis = generate_demo_receipt()
         
         # Save to database repository
         saved_analysis = db_manager.save_receipt(user.uid, analysis)

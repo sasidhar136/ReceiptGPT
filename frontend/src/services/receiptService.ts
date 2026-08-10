@@ -2,7 +2,7 @@ import { apiFetch } from './api';
 import { ReceiptAnalysis } from '../types/receipt';
 
 /**
- * Service to communicate with Express /api/receipts routes.
+ * Service to communicate with FastAPI /api/receipts routes.
  */
 export async function uploadReceipt(file: File): Promise<ReceiptAnalysis> {
   const formData = new FormData();

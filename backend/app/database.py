@@ -8,57 +8,9 @@ from app.models import ReceiptAnalysis, ReceiptItem, SpendingCategory, NutrientS
 
 logger = logging.getLogger("receiptgpt.database")
 
-# In-memory storage fallback
+# In-memory storage fallback (used when PostgreSQL is unavailable)
 in_memory_receipts = {}
 in_memory_users = {}
-
-# Set up initial demo receipt in memory
-INITIAL_RECEIPT = {
-    "id": "rec_1",
-    "store": "FreshMart Grocery",
-    "date": "2026-07-09",
-    "total": 380.0,
-    "items": [
-        {
-            "name": "Milk (1L)",
-            "price": 65.0,
-            "category": "Dairy",
-            "nutrition": {"calories": 150.0, "sugar": 12.0, "fiber": 0.0, "protein": 8.0, "fat": 8.0, "sodium": 120.0},
-            "potentialSavings": 8.0,
-        },
-        {
-            "name": "Whole Wheat Bread",
-            "price": 45.0,
-            "category": "Bakery",
-            "nutrition": {"calories": 240.0, "sugar": 4.0, "fiber": 4.0, "protein": 9.0, "fat": 2.0, "sodium": 380.0},
-            "potentialSavings": 5.0,
-        },
-        {
-            "name": "Salted Butter (200g)",
-            "price": 110.0,
-            "category": "Dairy",
-            "nutrition": {"calories": 320.0, "sugar": 0.0, "fiber": 0.0, "protein": 0.5, "fat": 36.0, "sodium": 220.0},
-            "potentialSavings": 15.0,
-        },
-        {
-            "name": "Bananas (1kg)",
-            "price": 80.0,
-            "category": "Fruits",
-            "nutrition": {"calories": 200.0, "sugar": 24.0, "fiber": 6.0, "protein": 2.0, "fat": 0.5, "sodium": 2.0},
-            "potentialSavings": 10.0,
-        },
-        {
-            "name": "Premium Orange Juice (1L)",
-            "price": 80.0,
-            "category": "Beverages",
-            "nutrition": {"calories": 440.0, "sugar": 104.0, "fiber": 2.0, "protein": 3.0, "fat": 0.0, "sodium": 10.0},
-            "potentialSavings": 20.0,
-        },
-    ],
-    "shoppingHabitAnalysis": "Staple-heavy shopping trip with high concentrations of sugar from juices. Transitioning to raw produce will save money and improve dietary scores.",
-    "isDemo": True
-}
-in_memory_receipts[INITIAL_RECEIPT["id"]] = INITIAL_RECEIPT
 
 class DatabaseManager:
     def __init__(self):
